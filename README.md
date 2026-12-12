@@ -36,7 +36,7 @@ Each minute, `main.m` updates aircraft positions, updates the landing queue, pro
 | Contributor | Work |
 | --- | --- |
 | Manuel Valiño Suárez | Coordinated the project and integrated the simulation modules in `main.m`. Built the command menu, radar visualization, aircraft display and statistics view. |
-| Tudor Varvari | Built the simulation state, random aircraft generation, aircraft movement and input validation. |
-| Irene Trasande | Implemented the landing queue, runway scheduling and aircraft separation checks. |
+| Tudor V. | Built the simulation state, random aircraft generation, aircraft movement and input validation. |
+| Irene T. | Implemented the landing queue, runway scheduling and aircraft separation checks. |
 
 We used ChatGPT to help design the radar display in `plotRadar.m`.
