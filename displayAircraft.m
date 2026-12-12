@@ -1,0 +1,36 @@
+function displayAircraft(simulation)
+% DISPLAYAIRCRAFT Prints the current aircraft list in the Command Window.
+
+fprintf('\n================ AIRCRAFT LIST ================\n');
+
+if isempty(simulation.aircraft) % Check whether the array is empty.
+    fprintf('No aircraft have been generated.\n');
+else
+    fprintf('%-8s %-10s %-16s %10s %10s %10s %8s\n', ...
+        'ID', 'TYPE', 'STATUS', 'X (km)', 'Y (km)', 'ALT (m)', 'SPEED');
+
+    for k = 1:length(simulation.aircraft)
+        fprintf('%-8s %-10s %-16s %10.2f %10.2f %10.0f %8.1f\n', ...
+            simulation.aircraft(k).ID, ...
+            simulation.aircraft(k).type, ...
+            simulation.aircraft(k).status, ...
+            simulation.aircraft(k).x, ...
+            simulation.aircraft(k).y, ...
+            simulation.aircraft(k).altitude, ...
+            simulation.aircraft(k).speed);
+
+        if simulation.aircraft(k).emergency
+            fprintf('         *** EMERGENCY ***\n');
+        end
+    end
+end
+
+fprintf('Runway: %s', simulation.runway.status);
+if strcmp(simulation.runway.status, 'OCCUPIED') % Compare two strings with case sensitivity
+    fprintf(' | %s | %s | %.0f minute(s) remaining', ...
+        simulation.runway.aircraftID, ...
+        simulation.runway.operation, ...
+        simulation.runway.remainingTime);
+end
+fprintf('\n================================================\n');
+end
